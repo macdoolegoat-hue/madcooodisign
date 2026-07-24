@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Soundboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .tab-content { display: none; }
+        .tab-content.active { display: flex; flex-direction: column; }
+        .glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .gradient-text { background: linear-gradient(90deg, #818cf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    </style>
+</head>
+<body id="main-body" class="bg-slate-900 text-slate-200 font-sans min-h-screen flex transition-colors duration-500">
+
+    <nav class="w-72 p-6 flex flex-col justify-between border-r border-white/10 bg-slate-900/50 backdrop-blur-xl">
+        <div>
+            <h2 class="text-xl font-bold mb-8 tracking-wider uppercase text-indigo-400">Soundboard UI</h2>
+            <div class="space-y-3">
+                <button onclick="openTab('home')" class="w-full px-4 py-3 rounded-xl bg-white/5 hover:bg-indigo-600/20 transition-all border border-transparent hover:border-indigo-500/30 text-left font-medium">Accueil</button>
+                <button onclick="openTab('soundboard')" class="w-full px-4 py-3 rounded-xl bg-white/5 hover:bg-indigo-600/20 transition-all border border-transparent hover:border-indigo-500/30 text-left font-medium">Soundboard</button>
+            </div>
+        </div>
+        
+        <button onclick="toggleSettings()" class="flex items-center gap-3 text-slate-400 hover:text-white transition group">
+            <span class="group-hover:rotate-45 transition-transform duration-500 text-xl">⚙️</span>
+            Paramètres
+        </button>
+    </nav>
+
+    <div id="settings-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+        <div class="bg-slate-800 p-8 rounded-3xl border border-slate-700 shadow-2xl w-full max-w-sm">
+            <h3 class="text-2xl font-bold mb-6">Paramètres</h3>
+            <label class="block text-sm font-semibold mb-3 text-slate-400">Couleur de fond :</label>
+            <input type="color" onchange="changeBg(this.value)" class="w-full h-16 rounded-2xl cursor-pointer bg-transparent border-0">
+            <button onclick="toggleSettings()" class="mt-8 w-full py-4 bg-indigo-600 rounded-2xl font-bold hover:bg-indigo-500 transition-all shadow-lg shadow-indigo-500/20">Enregistrer</button>
+        </div>
+    </div>
+
+    <main class="flex-1 p-12">
+        <div id="home" class="tab-content active">
+            <h1 class="text-6xl font-black mb-6 gradient-text">Bienvenue.</h1>
+            <p class="text-slate-400 max-w-lg text-lg">Sélectionnez votre soundboard dans le menu de gauche pour commencer à gérer vos effets sonores.</p>
+        </div>
+
+        <div id="soundboard" class="tab-content">
+            <div class="flex gap-2 mb-10 bg-slate-800/50 p-2 rounded-2xl inline-flex w-fit">
+                <button onclick="openSubTab('macdoo')" id="btn-macdoo" class="px-8 py-3 rounded-xl font-bold bg-indigo-600 text-white shadow-lg">Macdoo</button>
+                <button onclick="openSubTab('fna')" id="btn-fna" class="px-8 py-3 rounded-xl font-bold text-slate-400 hover:text-white transition">FNA</button>
+            </div>
+            
+            <div id="macdoo" class="sub-tab-content grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass p-8 rounded-3xl hover:border-indigo-500/50 transition-all cursor-pointer group text-center">
+                    <div class="text-5xl mb-4 group-hover:scale-110 transition-transform">🔊</div>
+                    <span class="font-bold text-lg">Son Macdoo 1</span>
+                </div>
+            </div>
+
+            <div id="fna" class="sub-tab-content hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass p-8 rounded-3xl hover:border-purple-500/50 transition-all cursor-pointer group text-center">
+                    <div class="text-5xl mb-4 group-hover:scale-110 transition-transform">🚀</div>
+                    <span class="font-bold text-lg">Son FNA 1</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function openTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        function openSubTab(subTabName) {
+            document.querySelectorAll('.sub-tab-content').forEach(tab => tab.classList.add('hidden'));
+            document.getElementById(subTabName).classList.remove('hidden');
+            
+            document.getElementById('btn-macdoo').className = (subTabName === 'macdoo') ? "px-8 py-3 rounded-xl font-bold bg-indigo-600 text-white shadow-lg" : "px-8 py-3 rounded-xl font-bold text-slate-400 hover:text-white transition";
+            document.getElementById('btn-fna').className = (subTabName === 'fna') ? "px-8 py-3 rounded-xl font-bold bg-indigo-600 text-white shadow-lg" : "px-8 py-3 rounded-xl font-bold text-slate-400 hover:text-white transition";
+        }
+
+        function toggleSettings() {
+            document.getElementById('settings-modal').classList.toggle('hidden');
+        }
+
+        function changeBg(color) {
+            document.getElementById('main-body').style.backgroundColor = color;
+        }
+    </script>
+</body>
+</html>
